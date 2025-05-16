@@ -1,0 +1,19 @@
+
+<% content_for :title, "Editing product" %>
+<div>
+  <h2 class="text-center mb-4">Editing product</h2>
+</div>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <%= render "form", product: @product %>
+  </div> 
+</div>
+
+
+<br>
+
+<div class="text-center mt-3">
+  <%= link_to "Show this product", @product %> |
+  <%= link_to "Back to products", products_path %>
+</div>

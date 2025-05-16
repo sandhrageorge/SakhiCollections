@@ -1,0 +1,33 @@
+<% content_for :title, "Products" %>
+ 
+<div class="container my-4">
+ 
+  <% if notice.present? %>
+    <div class="alert alert-success" role="alert" id="notice">
+      <%= notice %>
+    </div>
+  <% end %>
+
+    
+  <h1 class="text-center text-primary fw-bold mb-4">Products</h1>
+  <br>
+  <%= render 'search_form'%>
+  <br>
+ 
+  <div id="products" class="row">
+    <% if @products.any? %>
+      <% @products.each do |product| %>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center">
+          <%= render "products/min_product_details", product: product %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-5">No products found.</p>
+    <% end %>
+  </div>
+ 
+  <div class="text-center mt-4">
+    <%= link_to "New product", new_product_path, class: "btn btn-primary" %>
+    <%= link_to "Dowload as CSV", products_path(format: :csv), download: ["Products", Date.today].join("_"),  class: "btn btn-primary"%>
+  </div>
+</div>

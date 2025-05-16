@@ -1,0 +1,70 @@
+<p style="color: green"><%= notice %></p>
+ 
+<% content_for :title, "Orders" %>
+ 
+<h1 class="text-center text-primary fw-bold mb-4">Orders</h1>
+ 
+<div class="d-flex justify-content-center">
+<%= form_with url: import_orders_path, method: :post, local: true do |form| %>
+<div class="d-flex gap-2 align-items-center">
+<%= form.file_field :file, accept: ".csv", class: "form-control", id: "fileInput" %>
+<%= form.button "Import", class: "btn btn-outline-primary", style: "width: 120px;", id: "importBtn" %>
+</div>
+<% end %>
+</div>
+<br>
+ 
+<% if @orders.any? %>
+<div class="d-flex justify-content-center">
+<div class="table-responsive" style="width: 90%;">
+<table class="table table-bordered table-hover table-striped align-middle text-center">
+<thead class="table-primary">
+<tr>
+<th scope="col">Order ID</th>
+<th scope="col">Order Number</th>
+<th scope="col">Created Date</th>
+<th scope="col">Customer Name</th>
+<th scope="col">Order Status</th>
+<th scope="col">Product Code</th>
+<th scope="col">Quantity</th>
+<th scope="col">Unit Price</th>
+<th scope="col">Expected Delivery Date</th>
+<th scope="col">Item Status</th>
+<th scope="col" colspan="3">Actions</th>
+</tr>
+</thead>
+ 
+        <tbody>
+<% @orders.each do |order| %>
+<% order.order_items.each do |item| %>
+<tr>
+<td><%= order.id %></td>
+<td><%= order.order_no %></td>
+<td><%= order.created_date %></td>
+<td><%= order.customer_name %></td>
+<td><span class="badge bg-warning text-dark"><%= order.order_status %></span></td>
+<td><%= item.product&.product_code %></td>
+<td><%= item.quantity %></td>
+<td><%= item.unit_price %></td>
+<td><%= item.expected_delivery_date %></td>
+<td><%= item.status %></td>
+<td><%= link_to 'PDF', order_path(order, format: :pdf), class: 'btn btn-sm btn-outline-secondary' %></td>
+<td><%= link_to 'Edit', edit_order_path(order), class: 'btn btn-sm btn-outline-success' %></td>
+<td><%= link_to 'Destroy', order, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }, class: 'btn btn-sm btn-outline-danger' %></td>
+</tr>
+<% end %>
+<% end %>
+</tbody>
+</table>
+</div>
+</div>
+ 
+  <div class="text-center mt-4">
+<%= link_to "Download as CSV", orders_path(format: :csv), class: "btn btn-primary me-2" %>
+<%= link_to "Download as PDF", orders_path(format: :pdf), class: "btn btn-primary" %>
+</div>
+<% else %>
+<p class="text-center my-5 text-muted">No Orders found.</p>
+<% end %>
+
+ 

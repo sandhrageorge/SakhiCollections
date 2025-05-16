@@ -1,0 +1,38 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 mb-4">
+      <% if product.image.attached? %>
+        <%= image_tag product.image, class: "img-fluid rounded", style: "height: 25rem; width:100%; object-fit: cover;" %>
+      <% end %>
+    </div>
+ 
+    <div class="col-md-6">
+      <h2 class="mb-4"><%= product.category %></h2>
+ 
+      <p><strong>Material:</strong> <%= product.material %></p>
+ 
+      <div class="mb-3">
+        <strong>Description:</strong>
+        <div class="border p-2 rounded" style="background-color: #f8f9fa;">
+          <%= product.description.body.to_s.html_safe %>
+        </div>
+      </div>
+ 
+      <p><strong>Price:</strong> ₹ <%= product.price %></p>
+      <p><strong>Product Code:</strong> <%= product.product_code %></p>
+
+      <p><strong>Quantity in Stock:</strong> <%= @product.inventory.quantity_in_stock | 0%></p>
+      <p><strong>Restock Level:</strong> <%= @product.inventory.restock_level | 0%></p>
+      <p><strong>Last Restocked At:</strong> <%= @product.inventory.last_restocked_at  %></p>
+ 
+ 
+      <% if product.inventory&.quantity_in_stock.to_i <= 0 %>
+        <p class="fw-bold text-danger">Out of Stock</p>
+      <% else %>
+        <p class="fw-bold text-success">In Stock</p>
+      <% end %>
+    </div>
+</div>
+</div>
+
+ 

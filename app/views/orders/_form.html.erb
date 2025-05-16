@@ -1,0 +1,56 @@
+<%= form_with(model: order) do |form| %>
+  <% if order.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(order.errors.count, "error") %> prohibited this order from being saved:</h4>
+      <ul>
+        <% order.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+   
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :order_no, class: "form-label" %>
+        <%= form.text_field :order_no, class: "form-control" %>
+      </div>
+    
+      <div class="mb-3">
+        <%= form.label :created_date, class: "form-label" %>
+        <%= form.date_field :created_date, class: "form-control" %>
+      </div>
+    
+      <div class="mb-3">
+        <%= form.label :expected_delivery_date, class: "form-label" %>
+        <%= form.date_field :expected_delivery_date, class: "form-control" %>
+      </div>
+    
+      <div class="mb-3">
+        <%= form.label :customer_name, class: "form-label" %>
+        <%= form.text_field :customer_name, class: "form-control" %>
+      </div>
+    
+      <div class="mb-3">
+        <%= form.label :product_code, class: "form-label" %>
+        <%= form.text_field :product_code, class: "form-control" %>
+      </div>
+    
+      <div class="mb-3">
+        <%= form.label :order_status, class: "form-label" %>
+        <%= form.select :order_status,
+                      ["created", "pending", "Shipped", "Delivered", "cancelled"],
+                      {} %>
+      </div>
+    
+      <div class="text-center mt-3">
+        <%= form.submit class: "btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+<% end %>
+  
+   
+  
+   

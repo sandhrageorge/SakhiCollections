@@ -1,0 +1,80 @@
+<%= form_with(model: product, local: true, html: { multipart: true }) do |form| %>
+  <% if product.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h4>
+      <ul>
+        <% product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+   
+  <div class="row">
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :image, class: "form-label" %>
+        <%= form.file_field :image, class: "form-control", accept: "image/*", id: "imageInput" %>
+   
+        <% if product.image.attached? %>
+          <div class="mt-2 text-muted">
+            <em>Image already uploaded: <%= product.image.filename.to_s %></em>
+          </div>
+        <% end %>
+   
+        <div class="mt-3">
+          <%= image_tag(product.image.attached? && product.persisted? ? url_for(product.image) : 'placeholder.jpg',
+            id: "previewImage", class: "card-img-top rounded img-fluid",
+            style: "height: 38rem; object-fit: cover;") %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+
+      <div class="mb-3">
+        <%= form.label :category, class: "form-label" %>
+        <%= form.text_field :category, class: "form-control" %>
+      </div>
+   
+      <div class="mb-3">
+        <%= form.label :material, class: "form-label" %>
+        <%= form.text_field :material, class: "form-control" %>
+      </div>
+   
+      <div class="mb-3">
+        <%= form.label :description, class: "form-label" %>
+        <%= form.rich_text_area :description, class: "form-control" %>
+      </div>
+   
+      <div class="mb-3">
+        <%= form.label :price, class: "form-label" %>
+        <%= form.text_field :price, class: "form-control" %>
+      </div>
+   
+      
+
+      <%= form.fields_for :inventory do |inv| %>
+        <div class="mb-3">
+          <%= inv.label :quantity_in_stock, class: "form-label" %>
+          <%= inv.number_field :quantity_in_stock, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= inv.label :restock_level, class: "form-label" %>
+          <%= inv.number_field :restock_level, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= inv.label :last_restocked_at, class: "form-label" %>
+          <%= inv.date_select :last_restocked_at, class: "form-control" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+   
+  <div class="text-center mt-3">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
+

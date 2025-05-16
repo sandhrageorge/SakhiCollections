@@ -1,0 +1,35 @@
+
+PDF generation date:
+<%= Time.zone.now %>
+
+<p style="color: green"><%= notice %></p>
+<p>
+  <strong>Order no:</strong>
+  <%= @order.order_no %>
+</p>
+
+<p>
+  <strong>Created date:</strong>
+  <%= @order.created_date %>
+</p>
+
+<p>
+  <strong>Excepted delivery date:</strong>
+  <%= @order.excepted_delivery_date %>
+</p>
+
+<p>
+  <strong>Customer name:</strong>
+  <%= @order.customer_name %>
+</p>
+
+<p>
+  <strong>Product Code:</strong>
+  <%= @order.product_code%>
+</p>
+
+<p>
+  <strong>Order Status:</strong>
+  <%= @order.order_status%>
+</p>
+

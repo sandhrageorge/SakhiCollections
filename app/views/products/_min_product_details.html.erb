@@ -1,0 +1,17 @@
+<%= link_to product do %>
+  <div id="<%= dom_id product %>" class="card border-0 text-decoration-none text-dark" style="width: 20rem;">
+    <%= image_tag product.image, class: "card-img-top rounded img-fluid", style: "height: 20rem; object-fit: cover;" %>
+    <div class="card-body bg-dark text-light rounded-bottom">
+      <% if product.inventory&.quantity_in_stock.to_i <= 0 %>
+        <p class="card-text text-center fw-bold">Out of Stock</p>
+      <% else %>
+        <p class="card-text text-center fw-bold">In stock</p>
+      <% end %>
+    </div>
+    <p class="card-text text-center mb-1 fw-semibold"><%= product.product_code %></p>
+    <p class="card-text text-center mb-1 fw-semibold"><%= product.users.pluck(:email) %></p>
+    <script>
+    console.log(product.product_code);
+    </script>
+  </div>
+<% end %>

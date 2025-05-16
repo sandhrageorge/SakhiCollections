@@ -1,0 +1,10 @@
+<%#= CSV.generate_line(["Order Number", " Created Date", "Expected Delivery date", "Product code", "Customer Name"]) %>
+<%#= @orders.each do |order| %>
+  <%#= CSV.generate_line([order.order_no, order.created_date.to_s, order.excepted_delivery_date.to_s, order.product_code, order.customer_name]) %>
+<%# end %>
+<%= fields = ["Product Code", "Category", "Material", "Availability", "Price"].join(";") %>
+<% @products.each do |product| %>
+  <% availability = product.order.present? ? "Out of stock" : "In stock" %>
+  <%= [product.product_code, product.category, product.material, availability, product.price].join(";") %>
+<% end %>
+

@@ -1,0 +1,31 @@
+<br>
+<% content_for :title, "New product" %>
+
+<div>
+  <h2 class="text-center mb-4">New product</h2>
+</div>
+
+<div class="container mt-5">
+    <%= render "form", product: @product %>
+</div>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const input = document.getElementById("imageInput");
+    const preview = document.getElementById("previewImage");
+ 
+    if (input && preview) {
+      input.addEventListener("change", function () {
+        const file = input.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            preview.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+  });
+</script>

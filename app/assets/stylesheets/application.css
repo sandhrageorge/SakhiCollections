@@ -1,0 +1,35 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+
+ .nav-link {
+  color: #161515 !important;
+  font-size: 1.9rem;       /* You can adjust this as needed */
+  font-weight: 700;        /* 600 = semi-bold, use 700 for bold */
+}
+ .nav-link.active {
+  color: #fff !important;
+  background-color: #0b0b0c !important; /* Bootstrap primary */
+  border-radius: 5px;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+
+.brand-spacing {
+  margin-right: 200px; /* You can adjust this */
+}
+
+.custom-brand {
+  font-family: 'Poppins', serif; /* or 'Poppins', 'Lobster', etc. */
+  font-weight: 900;
+  color: #f0a638; /* custom pinkish shade, change as you like */
+  font-size: 24px;
+}

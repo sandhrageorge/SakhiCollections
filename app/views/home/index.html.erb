@@ -1,0 +1,7 @@
+<div class="hero-section" style="background-image: url(<%= asset_path 'home_image.jpg' %>); background-size: cover; background-position: center; height: 953px;">
+  <% if user_signed_in? %>
+  Are you admin ? <%= current_user.has_role? :admin %>
+  <%= current_user.roles.pluck(:name) %>
+  <h1 class="text-primary text-center pt-5">Welcome to Sakhi Collections</h1>
+  <% end %>
+</div>
