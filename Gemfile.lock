@@ -356,7 +356,7 @@ GEM
     wicked_pdf (2.8.2)
       activesupport
       ostruct
-    wkhtmltopdf-binary (0.12.6.8)
+    wkhtmltopdf-binary (0.12.6.9)
     zeitwerk (2.7.2)
 
 PLATFORMS
